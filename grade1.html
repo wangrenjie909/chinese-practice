@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一年级语文词语练习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            margin: 20px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #28a745;
+        }
+        
+        .write-section {
+            margin-bottom: 30px;
+        }
+        
+        #writeQuestions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .question {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 15px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            transition: all 0.3s;
+            min-width: 100px;
+        }
+        
+        .question.correct {
+            background: #f0fff0;
+            border-color: #28a745;
+        }
+        
+        .question.wrong {
+            background: #fff5f5;
+            border-color: #dc3545;
+        }
+        
+        .pinyin {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            font-family: 'SimHei', 'Microsoft YaHei', sans-serif;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 2px;
+        }
+        
+        input[type="text"] {
+            width: 36px;
+            height: 36px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #333;
+            border-radius: 2px;
+            outline: none;
+            transition: all 0.3s;
+            background-image: 
+                linear-gradient(to right, #666 50%, transparent 50%),
+                linear-gradient(to bottom, #666 50%, transparent 50%);
+            background-size: 100% 1px, 1px 100%;
+            background-position: 0 50%, 50% 0;
+            background-repeat: no-repeat;
+            font-family: 'KaiTi', 'STKaiti', 'SimKai', serif;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+        }
+        
+        input[type="text"].correct {
+            border-color: #28a745;
+            background: #f0fff0;
+            background-image: 
+                linear-gradient(to right, #28a745 50%, transparent 50%),
+                linear-gradient(to bottom, #28a745 50%, transparent 50%);
+            background-size: 100% 1px, 1px 100%;
+            background-position: 0 50%, 50% 0;
+            background-repeat: no-repeat;
+        }
+        
+        input[type="text"].wrong {
+            border-color: #dc3545;
+            background: #fff5f5;
+            background-image: 
+                linear-gradient(to right, #dc3545 50%, transparent 50%),
+                linear-gradient(to bottom, #dc3545 50%, transparent 50%);
+            background-size: 100% 1px, 1px 100%;
+            background-position: 0 50%, 50% 0;
+            background-repeat: no-repeat;
+        }
+        
+        .answer {
+            margin-left: 10px;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .answer.correct {
+            color: #28a745;
+        }
+        
+        .answer.wrong {
+            color: #dc3545;
+        }
+        
+        .choice-section {
+            margin-bottom: 30px;
+        }
+        
+        #choiceQuestions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .choice-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        
+        .choice-word {
+            font-size: 17px;
+            font-family: 'KaiTi', 'STKaiti', serif;
+            font-weight: bold;
+            min-width: 60px;
+        }
+        
+        .choice-options {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .choice-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .choice-option:hover {
+            border-color: #28a745;
+            background: #f8fff8;
+        }
+        
+        .choice-option.selected {
+            border-color: #28a745;
+            background: #e8ffe8;
+        }
+        
+        .choice-option.correct {
+            border-color: #28a745;
+            background: #f0fff0;
+        }
+        
+        .choice-option.wrong {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .result.partial {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .result.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .result h2 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .result p {
+            font-size: 16px;
+        }
+        
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .total-words {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                margin: 15px 0 12px;
+            }
+            
+            .row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .question {
+                width: 100%;
+                padding: 12px;
+            }
+            
+            .pinyin {
+                font-size: 16px;
+            }
+            
+            input[type="text"] {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            #choiceQuestions {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .choice-question {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .choice-word {
+                font-size: 18px;
+                min-width: auto;
+                text-align: center;
+            }
+            
+            .choice-options {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .choice-option {
+                flex: 1;
+                justify-content: center;
+                padding: 10px 8px;
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 14px;
+                font-size: 16px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .buttons .btn {
+                width: 100%;
+                margin-top: 0;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 15px;
+            }
+            .btn, .result, .total-words {
+                display: none !important;
+            }
+            #writeQuestions, #choiceQuestions {
+                gap: 10px;
+            }
+            .question, .choice-question {
+                border: 1px solid #ccc;
+            }
+            input[type="text"] {
+                border: 1px solid #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 一年级语文词语练习</h1>
+        
+        <div class="write-section">
+            <div class="section-title">一、看拼音写词语</div>
+            <div id="writeQuestions"></div>
+        </div>
+        
+        <div class="choice-section">
+            <div class="section-title">二、给加点字选择正确读音</div>
+            <div id="choiceQuestions"></div>
+        </div>
+        
+        <div class="buttons" style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" id="submitBtn">检查答案</button>
+            <button class="btn btn-secondary" id="newBtn">换一组</button>
+            <button class="btn btn-secondary" id="printBtn">🖨️ 打印</button>
+        </div>
+        
+        <div id="result" class="result" style="display: none;"></div>
+        
+        <span class="total-words">跃飞教育晚辅加练专用</span>
+    </div>
+
+    <script>
+        let writeQuestions = [];
+        let choiceQuestions = [];
+        let wordsData = {};
+
+        const toneMap = {
+            'ā': 'a1', 'á': 'a2', 'ǎ': 'a3', 'à': 'a4',
+            'ē': 'e1', 'é': 'e2', 'ě': 'e3', 'è': 'e4',
+            'ī': 'i1', 'í': 'i2', 'ǐ': 'i3', 'ì': 'i4',
+            'ō': 'o1', 'ó': 'o2', 'ǒ': 'o3', 'ò': 'o4',
+            'ū': 'u1', 'ú': 'u2', 'ǔ': 'u3', 'ù': 'u4',
+            'ǖ': 'v1', 'ǘ': 'v2', 'ǚ': 'v3', 'ǜ': 'v4', 'ü': 'v0'
+        };
+
+        const toneToVowel = {
+            'a1': 'ā', 'a2': 'á', 'a3': 'ǎ', 'a4': 'à',
+            'e1': 'ē', 'e2': 'é', 'e3': 'ě', 'e4': 'è',
+            'i1': 'ī', 'i2': 'í', 'i3': 'ǐ', 'i4': 'ì',
+            'o1': 'ō', 'o2': 'ó', 'o3': 'ǒ', 'o4': 'ò',
+            'u1': 'ū', 'u2': 'ú', 'u3': 'ǔ', 'u4': 'ù',
+            'v1': 'ǖ', 'v2': 'ǘ', 'v3': 'ǚ', 'v4': 'ǜ'
+        };
+
+        const flatRetroflexMap = {
+            'z': 'zh', 'c': 'ch', 's': 'sh',
+            'zh': 'z', 'ch': 'c', 'sh': 's'
+        };
+
+        const nasalMap = {
+            'an': 'ang', 'ang': 'an',
+            'en': 'eng', 'eng': 'en',
+            'in': 'ing', 'ing': 'in'
+        };
+
+        function getTone(syllable) {
+            for (const char of syllable) {
+                if (toneMap[char]) {
+                    return toneMap[char].slice(-1);
+                }
+            }
+            return '0';
+        }
+
+        function removeTone(syllable) {
+            let result = '';
+            for (const char of syllable) {
+                if (toneMap[char]) {
+                    result += toneMap[char].slice(0, -1);
+                } else {
+                    result += char;
+                }
+            }
+            return result.replace(/v/g, 'ü');
+        }
+
+        function addTone(base, tone) {
+            const vowelOrder = ['a', 'o', 'e', 'i', 'u', 'ü'];
+            let result = base;
+            
+            for (const vowel of vowelOrder) {
+                if (base.includes(vowel)) {
+                    const key = (vowel === 'ü' ? 'v' : vowel) + tone;
+                    if (toneToVowel[key]) {
+                        result = base.replace(vowel, toneToVowel[key]);
+                        break;
+                    }
+                }
+            }
+            return result;
+        }
+
+        function changeTone(syllable) {
+            const currentTone = parseInt(getTone(syllable));
+            if (currentTone === 0) return syllable;
+            
+            let newTone;
+            do {
+                newTone = Math.floor(Math.random() * 4) + 1;
+            } while (newTone === currentTone);
+            
+            const base = removeTone(syllable);
+            return addTone(base, newTone.toString());
+        }
+
+        function changeFlatRetroflex(syllable) {
+            const noToneSyllable = removeTone(syllable);
+            
+            for (const [flat, retro] of Object.entries(flatRetroflexMap)) {
+                if (noToneSyllable.startsWith(flat) && !noToneSyllable.startsWith(flat + 'h')) {
+                    const rest = noToneSyllable.slice(flat.length);
+                    const result = retro + rest;
+                    const currentTone = getTone(syllable);
+                    return addTone(result, currentTone);
+                }
+            }
+            
+            for (const [flat, retro] of Object.entries(flatRetroflexMap)) {
+                if (noToneSyllable.startsWith(retro)) {
+                    const rest = noToneSyllable.slice(retro.length);
+                    const result = flat + rest;
+                    const currentTone = getTone(syllable);
+                    return addTone(result, currentTone);
+                }
+            }
+            
+            return null;
+        }
+
+        function changeNasal(syllable) {
+            const noToneSyllable = removeTone(syllable);
+            
+            for (const [n1, n2] of Object.entries(nasalMap)) {
+                if (noToneSyllable.endsWith(n1)) {
+                    const rest = noToneSyllable.slice(0, -n1.length);
+                    const result = rest + n2;
+                    const currentTone = getTone(syllable);
+                    return addTone(result, currentTone);
+                }
+            }
+            
+            return null;
+        }
+
+        function generateWrongPinyin(correctPinyin) {
+            const syllables = correctPinyin.split(' ');
+            const wrongSyllables = [];
+            
+            for (const syllable of syllables) {
+                let wrongSyllable = null;
+                const methods = ['flatRetroflex', 'nasal', 'tone'];
+                
+                for (const method of methods) {
+                    if (method === 'tone') {
+                        wrongSyllable = changeTone(syllable);
+                    } else if (method === 'flatRetroflex') {
+                        wrongSyllable = changeFlatRetroflex(syllable);
+                    } else if (method === 'nasal') {
+                        wrongSyllable = changeNasal(syllable);
+                    }
+                    
+                    if (wrongSyllable && wrongSyllable !== syllable) {
+                        break;
+                    }
+                }
+                
+                if (!wrongSyllable || wrongSyllable === syllable) {
+                    wrongSyllable = changeTone(syllable);
+                }
+                
+                wrongSyllables.push(wrongSyllable);
+            }
+            
+            return wrongSyllables.join(' ');
+        }
+
+        fetch('words_grade1_cleaned.json')
+            .then(response => response.json())
+            .then(data => {
+                wordsData = data;
+                generateAllQuestions();
+            });
+
+        function getAllWords() {
+            const allWords = [];
+            const cats = wordsData.categories || wordsData;
+            for (const [categoryName, category] of Object.entries(cats)) {
+                for (const lesson of Object.values(category)) {
+                    for (const word of lesson) {
+                        allWords.push({
+                            ...word,
+                            isLiteracy: categoryName === '识字'
+                        });
+                    }
+                }
+            }
+            return allWords;
+        }
+
+        function generateAllQuestions() {
+            const allWords = getAllWords();
+            const shuffled = [...allWords].sort(() => Math.random() - 0.5);
+            
+            const literacyWords = shuffled.filter(w => w.isLiteracy);
+            const readingWords = shuffled.filter(w => !w.isLiteracy);
+            
+            writeQuestions = [];
+            const usedWords = new Set();
+            
+            const literacyCount = Math.min(4, literacyWords.length);
+            for (let i = 0; i < literacyCount; i++) {
+                writeQuestions.push({...literacyWords[i]});
+                usedWords.add(literacyWords[i].word);
+            }
+            const readingCount = 10 - literacyCount;
+            let addedReading = 0;
+            for (let i = 0; i < readingWords.length && addedReading < readingCount; i++) {
+                if (!usedWords.has(readingWords[i].word)) {
+                    writeQuestions.push({...readingWords[i]});
+                    usedWords.add(readingWords[i].word);
+                    addedReading++;
+                }
+            }
+            writeQuestions = writeQuestions.sort(() => Math.random() - 0.5);
+            
+            const remainingWords = shuffled.filter(w => !usedWords.has(w.word));
+            choiceQuestions = remainingWords.slice(0, 8).map(w => {
+                const correctPinyin = w.pinyin.split(' ')[0];
+                let wrongPinyin = generateWrongPinyin(correctPinyin);
+                
+                if (wrongPinyin === correctPinyin) {
+                    wrongPinyin = correctPinyin.split('').reverse().join('');
+                }
+                
+                return {
+                    word: w.word,
+                    char: w.word[0],
+                    correct: correctPinyin,
+                    wrong: wrongPinyin
+                };
+            });
+            
+            renderAllQuestions();
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function renderAllQuestions() {
+            renderWriteQuestions();
+            renderChoiceQuestions();
+        }
+
+        function renderWriteQuestions() {
+            const questionsDiv = document.getElementById('writeQuestions');
+            questionsDiv.innerHTML = '';
+            
+            const row1 = document.createElement('div');
+            row1.className = 'row';
+            const row2 = document.createElement('div');
+            row2.className = 'row';
+            
+            writeQuestions.forEach((item, index) => {
+                const wordLength = item.word.length;
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.dataset.index = index;
+                
+                const pinyinDisplay = item.isLiteracy ? `⭐ ${item.pinyin}` : item.pinyin;
+                
+                let inputs = '';
+                for (let i = 0; i < wordLength; i++) {
+                    inputs += `<input type="text" maxlength="1" data-position="${i}">`;
+                }
+                
+                questionDiv.innerHTML = `
+                    <div class="pinyin">${pinyinDisplay}</div>
+                    <div class="input-group">${inputs}</div>
+                    <div class="answer" id="answer-${index}" style="display: none;"></div>
+                `;
+                
+                if (index < 5) {
+                    row1.appendChild(questionDiv);
+                } else {
+                    row2.appendChild(questionDiv);
+                }
+            });
+            
+            questionsDiv.appendChild(row1);
+            questionsDiv.appendChild(row2);
+        }
+
+        function renderChoiceQuestions() {
+            const questionsDiv = document.getElementById('choiceQuestions');
+            questionsDiv.innerHTML = '';
+            
+            choiceQuestions.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'choice-question';
+                questionDiv.dataset.index = index;
+                
+                const showCorrectFirst = Math.random() > 0.5;
+                const option1Text = showCorrectFirst ? item.correct : item.wrong;
+                const option2Text = showCorrectFirst ? item.wrong : item.correct;
+                const option1IsCorrect = showCorrectFirst;
+                
+                questionDiv.innerHTML = `
+                    <span class="choice-word">${item.word}（<span style="text-decoration: underline;">${item.char}</span>）</span>
+                    <div class="choice-options">
+                        <div class="choice-option" data-is-correct="${option1IsCorrect}">
+                            <span>${option1Text}</span>
+                        </div>
+                        <div class="choice-option" data-is-correct="${!option1IsCorrect}">
+                            <span>${option2Text}</span>
+                        </div>
+                    </div>
+                `;
+                
+                questionDiv.querySelectorAll('.choice-option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        opt.parentElement.querySelectorAll('.choice-option').forEach(o => o.classList.remove('selected'));
+                        opt.classList.add('selected');
+                    });
+                });
+                
+                questionsDiv.appendChild(questionDiv);
+            });
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', checkAllAnswers);
+        document.getElementById('newBtn').addEventListener('click', generateAllQuestions);
+        document.getElementById('printBtn').addEventListener('click', printWorksheet);
+
+        function checkAllAnswers() {
+            let writeCorrect = checkWriteAnswers();
+            let choiceCorrect = checkChoiceAnswers();
+            
+            const totalCorrect = writeCorrect + choiceCorrect;
+            const total = 18;
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            
+            let resultClass = 'partial';
+            let message = '';
+            
+            const percentage = Math.round((totalCorrect / total) * 100);
+            
+            if (percentage === 100) {
+                resultClass = 'success';
+                message = '🎉 太棒了！全部正确！';
+            } else if (percentage >= 70) {
+                message = '👍 不错！继续加油！';
+            } else if (percentage >= 50) {
+                message = '💪 还需要多多练习哦！';
+            } else {
+                resultClass = 'fail';
+                message = '📚 要多复习啦！';
+            }
+            
+            resultDiv.className = `result ${resultClass}`;
+            resultDiv.innerHTML = `
+                <h2>${message}</h2>
+                <p>看拼音写词语：<span class="score">${writeCorrect}</span>/10　　选择读音：<span class="score">${choiceCorrect}</span>/8</p>
+            `;
+        }
+
+        function checkWriteAnswers() {
+            let correctCount = 0;
+            
+            writeQuestions.forEach((item, index) => {
+                const questionDiv = document.querySelector(`.question[data-index="${index}"]`);
+                const inputs = questionDiv.querySelectorAll('input');
+                const answerDiv = document.getElementById(`answer-${index}`);
+                let userAnswer = '';
+                
+                inputs.forEach(input => {
+                    userAnswer += input.value;
+                });
+                
+                if (userAnswer === item.word) {
+                    correctCount++;
+                    questionDiv.classList.add('correct');
+                    inputs.forEach(input => input.classList.add('correct'));
+                    answerDiv.textContent = `✓`;
+                    answerDiv.className = 'answer correct';
+                } else {
+                    questionDiv.classList.add('wrong');
+                    inputs.forEach(input => input.classList.add('wrong'));
+                    answerDiv.textContent = `✗ ${item.word}`;
+                    answerDiv.className = 'answer wrong';
+                }
+                
+                answerDiv.style.display = 'block';
+                inputs.forEach(input => input.disabled = true);
+            });
+            
+            return correctCount;
+        }
+
+        function checkChoiceAnswers() {
+            let correctCount = 0;
+            
+            choiceQuestions.forEach((item, index) => {
+                const questionDiv = document.querySelector(`.choice-question[data-index="${index}"]`);
+                const selectedOption = questionDiv.querySelector('.choice-option.selected');
+                
+                if (selectedOption && selectedOption.dataset.isCorrect === 'true') {
+                    correctCount++;
+                    selectedOption.classList.add('correct');
+                    selectedOption.classList.remove('selected');
+                } else {
+                    questionDiv.querySelectorAll('.choice-option').forEach(opt => {
+                        if (opt.dataset.isCorrect === 'true') {
+                            opt.classList.add('correct');
+                        } else if (opt.classList.contains('selected')) {
+                            opt.classList.add('wrong');
+                            opt.classList.remove('selected');
+                        }
+                    });
+                }
+                
+                questionDiv.querySelectorAll('.choice-option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+            });
+            
+            return correctCount;
+        }
+
+        function printWorksheet() {
+            const printWindow = window.open('', '_blank');
+            
+            function generatePageHtml() {
+                let writeHtml = '';
+                const row1Words = writeQuestions.slice(0, 5);
+                const row2Words = writeQuestions.slice(5, 10);
+                
+                [row1Words, row2Words].forEach(row => {
+                    writeHtml += '<div style="display: flex; justify-content: space-around; gap: 8px; margin-bottom: 15px;">';
+                    row.forEach(item => {
+                        const pinyinDisplay = item.isLiteracy ? `⭐ ${item.pinyin}` : item.pinyin;
+                        let miziCells = '';
+                        for (let i = 0; i < item.word.length; i++) {
+                            miziCells += '<div style="width: 32px; height: 32px; border: 1px solid #333; display: inline-block; margin: 1px;"></div>';
+                        }
+                        writeHtml += `
+                            <div style="text-align: center; padding: 5px;">
+                                <div style="font-size: 17px; margin-bottom: 5px;">${pinyinDisplay}</div>
+                                <div>${miziCells}</div>
+                            </div>
+                        `;
+                    });
+                    writeHtml += '</div>';
+                });
+                
+                let choiceHtml = '<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">';
+                choiceQuestions.forEach(item => {
+                    const showCorrectFirst = Math.random() > 0.5;
+                    const opt1 = showCorrectFirst ? item.correct : item.wrong;
+                    const opt2 = showCorrectFirst ? item.wrong : item.correct;
+                    choiceHtml += `
+                        <div style="display: flex; align-items: center; gap: 20px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                            <span style="font-family: KaiTi, STKaiti, serif; font-size: 17px; min-width: 55px;">${item.word}（<span style="text-decoration: underline;">${item.char}</span>）</span>
+                            <span style="font-size: 17px;">${opt1}</span>
+                            <span style="font-size: 17px;">${opt2}</span>
+                        </div>
+                    `;
+                });
+                choiceHtml += '</div>';
+                
+                return `
+                    <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dashed #ccc;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h2 style="font-size: 18px; margin: 0;">一年级语文词语练习</h2>
+                            <div style="font-size: 12px; color: #666; font-family: 'SimHei', sans-serif;">跃飞教育晚辅加练专用</div>
+                        </div>
+                        <div style="font-size: 16px; margin: 8px 0; border-bottom: 1px solid #333; padding-bottom: 3px;">一、看拼音写词语</div>
+                        ${writeHtml}
+                        <div style="font-size: 16px; margin: 8px 0; border-bottom: 1px solid #333; padding-bottom: 3px;">二、给加点字选择正确读音（✅）</div>
+                        ${choiceHtml}
+                    </div>
+                `;
+            }
+            
+            const pageHtml = generatePageHtml();
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="zh-CN">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>一年级语文词语练习</title>
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: 'KaiTi', 'STKaiti', 'SimKai', serif; padding: 10px; }
+                        @media print { 
+                            @page { 
+                                size: A4 portrait;
+                                margin: 10mm; 
+                            } 
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${pageHtml}
+                    ${pageHtml}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const inputs = document.querySelectorAll('input[type="text"]:not([disabled])');
+            const currentIndex = Array.from(inputs).findIndex(input => input === document.activeElement);
+            
+            if (e.key === 'ArrowRight' && currentIndex < inputs.length - 1) {
+                inputs[currentIndex + 1].focus();
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                inputs[currentIndex - 1].focus();
+            } else if (e.key === 'Backspace' && currentIndex > 0 && inputs[currentIndex].value === '') {
+                inputs[currentIndex - 1].focus();
+            }
+        });
+    </script>
+</body>
+</html>

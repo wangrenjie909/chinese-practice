@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二年级数学（下册）练习</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Microsoft YaHei','KaiTi',sans-serif;background:linear-gradient(135deg,#9C27B0 0%,#E91E63 100%);min-height:100vh;padding:20px;}
+.container{max-width:800px;margin:0 auto;background:white;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);padding:30px;}
+h1{text-align:center;color:#333;font-size:24px;}
+h1 small{font-size:14px;color:#999;display:block;font-weight:normal;margin-bottom:10px;}
+.section-title{font-size:18px;color:#333;margin:20px 0 15px;padding-bottom:8px;border-bottom:2px solid #9C27B0;}
+
+/* 口算/竖式 */
+#oralQuestions{display:flex;flex-direction:column;gap:12px;}
+.q-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.q-item{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;font-size:17px;}
+.q-item input{width:55px;height:32px;text-align:center;font-size:17px;border:1px solid #999;border-radius:4px;outline:none;}
+.q-item input:focus{border-color:#9C27B0;box-shadow:0 0 0 2px rgba(156,39,176,0.2);}
+.q-item input.correct{border-color:#28a745;background:#f0fff0;}
+.q-item input.wrong{border-color:#dc3545;background:#fff5f5;}
+.q-item .ans{font-size:15px;}
+.q-item .ans.correct{color:#28a745;}
+.q-item .ans.wrong{color:#dc3545;}
+
+/* 竖式区 */
+#verticalQuestions{display:flex;flex-direction:column;gap:15px;}
+.vert-q{background:#fafafa;border:1px solid #e0e0e0;border-radius:12px;padding:15px 20px;display:flex;align-items:center;gap:25px;flex-wrap:wrap;}
+.vert-q .v-fig{flex-shrink:0;}
+.vert-q .v-ans{display:flex;align-items:center;gap:6px;font-size:18px;}
+.vert-q .v-ans input{width:55px;height:36px;text-align:center;font-size:20px;border:1px solid #999;border-radius:4px;outline:none;}
+.vert-q .v-ans input:focus{border-color:#9C27B0;box-shadow:0 0 0 2px rgba(156,39,176,0.2);}
+.vert-q .v-ans input.correct{border-color:#28a745;background:#f0fff0;}
+.vert-q .v-ans input.wrong{border-color:#dc3545;background:#fff5f5;}
+.vert-q .v-ans .ans{font-size:16px;}
+.vert-q .v-ans .ans.correct{color:#28a745;}
+.vert-q .v-ans .ans.wrong{color:#dc3545;}
+
+/* 看图列式 */
+#pictureQuestions{display:flex;flex-direction:column;gap:20px;}
+.pic-q{background:#f9f9f9;border:1px solid #ddd;border-radius:12px;padding:20px;}
+.pic-q .figure-area{text-align:center;margin-bottom:12px;overflow-x:auto;}
+.pic-q .figure-area svg{max-width:100%;max-height:160px;}
+.pic-q .q-label{font-size:15px;color:#666;margin-bottom:8px;border-left:3px solid #9C27B0;padding-left:8px;line-height:1.5;}
+.pic-q .input-area{display:flex;align-items:center;gap:8px;justify-content:center;font-size:18px;flex-wrap:wrap;}
+.pic-q .input-area input{width:45px;height:36px;text-align:center;font-size:18px;border:1px solid #999;border-radius:4px;outline:none;font-family:'KaiTi',serif;}
+.pic-q .input-area input:focus{border-color:#9C27B0;}
+.pic-q .input-area input.correct{border-color:#28a745;background:#f0fff0;}
+.pic-q .input-area input.wrong{border-color:#dc3545;background:#fff5f5;}
+.pic-q .input-area .ans{font-size:16px;}
+.pic-q .input-area .ans.correct{color:#28a745;}
+.pic-q .input-area .ans.wrong{color:#dc3545;}
+
+.btn{display:block;width:100%;padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:10px;cursor:pointer;transition:all 0.3s;margin-top:10px;}
+.btn-primary{background:linear-gradient(135deg,#9C27B0 0%,#E91E63 100%);color:white;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 20px rgba(156,39,176,0.4);}
+.btn-secondary{background:#6c757d;color:white;}
+.btn-secondary:hover{background:#5a6268;}
+.buttons{display:flex;gap:10px;}
+.buttons .btn{margin-top:0;}
+.result{margin-top:20px;padding:20px;border-radius:10px;text-align:center;display:none;}
+.result.success{background:#d4edda;color:#155724;}
+.result.partial{background:#fff3cd;color:#856404;}
+.result.fail{background:#f8d7da;color:#721c24;}
+.result h2{margin-bottom:10px;font-size:20px;}
+.score{font-size:36px;font-weight:bold;color:#9C27B0;}
+.total-words{display:block;text-align:center;margin-top:15px;color:#666;font-size:14px;}
+@media print {
+    @page{size:A4;margin:10mm;}
+    body{background:white;padding:0;font-size:12px;}
+    .container{box-shadow:none;padding:5px 10px;max-width:100%;}
+    h1{font-size:16px!important;margin-bottom:3px!important;}
+    h1 small{font-size:10px!important;}
+    .section-title{font-size:13px!important;margin:6px 0 4px!important;padding-bottom:3px!important;}
+    .btn,.result,.total-words{display:none!important;}
+    #oralQuestions{gap:4px!important;}
+    .q-row{gap:4px!important;}
+    .q-item{padding:3px 8px!important;font-size:13px!important;border:1px solid #999!important;background:white!important;}
+    .q-item input{width:35px!important;height:22px!important;font-size:13px!important;border:1px solid #333!important;background:transparent!important;}
+    #verticalQuestions{gap:6px!important;flex-direction:row!important;flex-wrap:wrap!important;}
+    .vert-q{padding:6px 10px!important;border:1px solid #999!important;background:white!important;flex:1 1 45%!important;min-width:180px!important;}
+    .vert-q .v-fig svg{max-height:60px!important;}
+    .vert-q .v-ans input{width:40px!important;height:24px!important;font-size:14px!important;border:1px solid #333!important;background:transparent!important;}
+    #pictureQuestions{gap:6px!important;flex-direction:row!important;flex-wrap:wrap!important;}
+    .pic-q{padding:4px!important;border:1px solid #999!important;background:white!important;flex:1 1 30%!important;min-width:140px!important;}
+    .pic-q .figure-area img{max-height:120px!important;}
+    .vert-q,.pic-q{break-inside:avoid;page-break-inside:avoid;}
+}
+@media(max-width:600px){.container{padding:15px;}.vert-q{flex-direction:column;align-items:flex-start;gap:12px;}}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>📐 二年级数学（下册）<small>人教版 · 跃飞教育晚辅加练</small></h1>
+
+
+
+    <div class="section-title">一、口算（含表内除法、混合运算）</div>
+    <div id="oralQuestions"></div>
+
+    <div class="section-title">二、竖式计算（万以内加减法）</div>
+    <div id="verticalQuestions"></div>
+
+    <div class="section-title">三、看图列式</div>
+    <div id="pictureQuestions"></div>
+
+    <div class="buttons" style="display:flex;">
+        <button class="btn btn-primary" id="submitBtn">检查答案</button>
+        <button class="btn btn-secondary" id="newBtn">换一组</button>
+        <button class="btn btn-secondary" id="printBtn">🖨️ 打印</button>
+    </div>
+    <div id="result" class="result"></div>
+    <span class="total-words">跃飞教育晚辅加练专用</span>
+</div>
+
+<script>
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+
+// ========== 口算（表内除法、混合运算） ==========
+function genOral(){
+    const t=rand(0,4);
+    let a,b,c,op1,op2,ans;
+    if(t===0){ // 表内除法
+        const table=[2,3,4,5,6,7,8,9];
+        const d=table[rand(0,table.length-1)];
+        const q=rand(1,9); a=d*q; b=d;
+        ans=q; op1='÷';
+        return{text:`${a} ÷ ${b} =`,answer:ans};
+    }else if(t===1){ // 乘法+加法混合
+        a=rand(2,9); b=rand(2,9); c=rand(1,9);
+        ans=a*b+c;
+        return{text:`${a} × ${b} + ${c} =`,answer:ans};
+    }else if(t===2){ // 乘法+减法混合
+        a=rand(2,9); b=rand(2,9); c=rand(1, Math.min(a*b-1,9));
+        const prod=a*b;
+        if(prod<=c)c=rand(1,prod-1);
+        ans=prod-c;
+        return{text:`${a} × ${b} − ${c} =`,answer:ans};
+    }else if(t===3){ // 除法+加法
+        const d=rand(2,9); const q=rand(1,9); a=d*q; b=d; c=rand(1,9);
+        ans=q+c;
+        return{text:`${a} ÷ ${b} + ${c} =`,answer:ans};
+    }else{ // 除法+减法
+        const d=rand(2,9); const q=rand(2,9); a=d*q; b=d; c=rand(1,q-1);
+        ans=q-c;
+        return{text:`${a} ÷ ${b} − ${c} =`,answer:ans};
+    }
+}
+
+// ========== 万以内加减竖式 ==========
+function genVertSVG(a,b,op){
+    const isAdd=op==='+';
+    const ans=isAdd?a+b:a-b;
+    const aStr=String(a),bStr=String(b);
+    // 让两个数字位数对齐（短的左边补空格）
+    const maxLen=Math.max(aStr.length,bStr.length);
+    const cellR=28, cellGap=2; // 每个格子宽28px
+    const totalW=Math.max(maxLen*(cellR+cellGap)+50, 180);
+    let s=`<svg width="${totalW}" height="105" viewBox="0 0 ${totalW} 105" style="max-width:100%;">`;
+    // 绘制 a 的每位数字（右对齐）
+    for(let i=0;i<aStr.length;i++){
+        const colFromRight=aStr.length-1-i;
+        const x=totalW-20-(colFromRight+1)*(cellR+cellGap)+cellR/2;
+        s+=`<text x="${x}" y="30" font-size="22" text-anchor="middle" font-family="'KaiTi',serif" fill="#000">${aStr[i]}</text>`;
+    }
+    // 绘制 b 的每位数字（右对齐）
+    for(let i=0;i<bStr.length;i++){
+        const colFromRight=bStr.length-1-i;
+        const x=totalW-20-(colFromRight+1)*(cellR+cellGap)+cellR/2;
+        s+=`<text x="${x}" y="66" font-size="22" text-anchor="middle" font-family="'KaiTi',serif" fill="#000">${bStr[i]}</text>`;
+    }
+    // 运算符
+    s+=`<text x="12" y="64" font-size="20" font-family="'KaiTi',serif" fill="#000">${op}</text>`;
+    // 横线（只画一条，覆盖数字宽度即可）
+    const lineStart=totalW-20-(maxLen)*(cellR+cellGap);
+    const lineEnd=totalW-15;
+    s+=`<line x1="${lineStart}" y1="76" x2="${lineEnd}" y2="76" stroke="#000" stroke-width="2.5"/>`;
+    s+='</svg>';
+    return {svg: s, answer: ans};
+}
+function genVertical(){
+    const isAdd=Math.random()>0.5;
+    let a,b;
+    if(isAdd){
+        // 加法：两个三位数相加，和也在三位数范围内
+        a=rand(100,499);
+        b=rand(100, Math.min(499, 899-a));
+    }else{
+        // 减法：a 和 b 都是三位数，a > b，结果也是三位数
+        a=rand(400,899);
+        b=rand(100, a-200);  // b 最大 a-200，确保 a-b ≥ 200，绝不出现小数减大数
+    }
+    const op=isAdd?'+':'−';
+    // 安全校验
+    if(!isAdd && a <= b) {
+        console.error('❌ 减法生成错误: a='+a+' b='+b);
+        a=785; b=342; // 用安全值覆盖
+    }
+    return {gen:genVertSVG(a,b,op), a, b, op};
+}
+
+// ========== 看图列式 ==========
+
+// ---- 题型1: 有余数除法 ----
+function genRemainder(){
+    const divisor=rand(3,7);
+    const quotient=rand(2,4);
+    const remainder=rand(1,divisor-1);
+    const total=divisor*quotient+remainder;
+    const svg=genRemainderSVG(total,divisor,quotient,remainder);
+    return {
+        svg, type:'rem',
+        label: `有${total}个●，每${divisor}个分一份，可以分成几份？还剩几个？`,
+        hint: `${total} ÷ ${divisor} = ${quotient} ··· ${remainder}`,
+        answer: `${quotient}···${remainder}`,
+    };
+}
+function genRemainderSVG(total,div,quo,rem){
+    const cw=32, gap=8;
+    const cols=Math.min(div,6);
+    const rows=Math.ceil((total)/cols)+1;
+    const w=Math.max(cols*(cw+gap)+40,280);
+    const h=rows*35+40;
+    let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%;">`;
+    s+=`<text x="${w/2}" y="18" font-size="14" fill="#333" text-anchor="middle">一共 ${total} 个●</text>`;
+    let idx=0;
+    const colors=['#FF6B6B','#4A90D9','#6BCB77','#FFD93D','#9C27B0','#FF9800','#00BCD4'];
+    for(let g=0;g<quo;g++){
+        const ox=15; const oy=30+g*35;
+        s+=`<rect x="${ox-3}" y="${oy-3}" width="${cols*(cw+gap)+6}" height="30" rx="4" fill="${colors[g%colors.length]}" fill-opacity="0.12" stroke="${colors[g%colors.length]}" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+        for(let i=0;i<div;i++){
+            const cx=ox+i*(cw+gap)+cw/2;
+            s+=`<circle cx="${cx}" cy="${oy+12}" r="8" fill="${colors[g%colors.length]}" stroke="#333" stroke-width="1"/>`;
+            s+=`<text x="${cx}" y="${oy+16}" font-size="8" fill="white" text-anchor="middle" dy=".3em">●</text>`;
+            idx++;
+        }
+        s+=`<text x="${ox+cols*(cw+gap)+15}" y="${oy+16}" font-size="12" fill="#333" dy=".3em">第${g+1}份</text>`;
+    }
+    // 剩余
+    if(rem>0){
+        const oy=30+quo*35;
+        let ox=15;
+        for(let i=0;i<rem;i++){
+            const cx=ox+i*(cw+gap)+cw/2;
+            s+=`<circle cx="${cx}" cy="${oy+12}" r="8" fill="#ccc" stroke="#999" stroke-width="1"/>`;
+        }
+        s+=`<text x="15" y="${oy+35}" font-size="12" fill="#F44336">还剩 ${rem} 个</text>`;
+    }
+    s+=`<text x="${w/2}" y="${h-5}" font-size="15" fill="#E65100" text-anchor="middle" font-weight="bold">□ ÷ □ = □ ··· □</text>`;
+    s+='</svg>';
+    return s;
+}
+
+// ---- 题型2: 倍数关系（条形图） ----
+function genMultiple(){
+    const base=rand(2,6);
+    const times=rand(2,4);
+    const result=base*times;
+    const svg=genMultBarSVG(base,times,result);
+    const ask=Math.random()>0.5?'result':'times';
+    if(ask==='result'){
+        return {
+            svg, type:'mult',
+            label: `第一行有${base}个■，第二行是第一行的${times}倍。第二行有多少个？`,
+            hint: `${base} × ${times} = ${result}`,
+            answer: result
+        };
+    }else{
+        return {
+            svg, type:'mult',
+            label: `第一行有${base}个■，第二行有${result}个。第二行是第一行的几倍？`,
+            hint: `${result} ÷ ${base} = ${times}`,
+            answer: times
+        };
+    }
+}
+function genMultBarSVG(base,times,result){
+    const cw=22;
+    const w=Math.max(result*cw+80,300);
+    let s=`<svg width="${w}" height="110" viewBox="0 0 ${w} 110" style="max-width:100%;">`;
+    s+=`<text x="5" y="20" font-size="13" fill="#FF6B6B">第一行：</text>`;
+    for(let i=0;i<base;i++){
+        s+=`<rect x="${55+i*cw}" y="5" width="18" height="18" rx="2" fill="#FF6B6B" stroke="#333" stroke-width="1"/>`;
+    }
+    s+=`<text x="5" y="50" font-size="13" fill="#4A90D9">第二行：</text>`;
+    for(let i=0;i<result;i++){
+        s+=`<rect x="${55+i*cw}" y="35" width="18" height="18" rx="2" fill="#4A90D9" stroke="#333" stroke-width="1"/>`;
+    }
+    // 大括号标注倍数
+    const endX=55+result*cw-5;
+    s+=`<path d="M55,58 L55,68 L${endX},68 L${endX},58" fill="none" stroke="#E65100" stroke-width="1.5"/>`;
+    s+=`<text x="${(55+endX)/2}" y="82" font-size="13" fill="#E65100" text-anchor="middle">是第一行的${times}倍</text>`;
+    // 分界线
+    if(times>1){
+        for(let t=1;t<times;t++){
+            const x=55+t*base*cw;
+            if(x<endX){
+                s+=`<line x1="${x}" y1="35" x2="${x}" y2="53" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>`;
+            }
+        }
+    }
+    s+='</svg>';
+    return s;
+}
+
+// ---- 题型3: 两步混合运算图 ----
+function genTwoStep(){
+    const a=rand(3,8); const b=rand(2,5); const c=rand(2,4);
+    const mid=a*b;
+    const ans=mid-c;
+    const svg=genTwoStepSVG(a,b,c,mid,ans);
+    return {
+        svg, type:'twostep',
+        label: '看图列式计算：',
+        hint: `${a} × ${b} = ${mid}，${mid} − ${c} = ${ans}`,
+        answer: ans
+    };
+}
+function genTwoStepSVG(a,b,c,mid,ans){
+    const cw=30;
+    const totalItems=a*b;
+    const cols=Math.min(totalItems,8);
+    const rows=Math.ceil(totalItems/cols);
+    const w=Math.max(cols*cw+30,280);
+    const h=rows*28+65;
+    let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%;">`;
+    // 画物品
+    let x=10,y=8;
+    for(let i=0;i<totalItems;i++){
+        const col=i%cols;
+        const row=Math.floor(i/cols);
+        const cx=x+col*cw;
+        const cy=y+row*28;
+        const isRemoved=i>=mid-c;
+        if(isRemoved){
+            s+=`<rect x="${cx}" y="${cy}" width="22" height="22" rx="2" fill="#eee" stroke="#999" stroke-width="1"/>`;
+            s+=`<line x1="${cx}" y1="${cy}" x2="${cx+22}" y2="${cy+22}" stroke="#F44336" stroke-width="2"/>`;
+        }else{
+            s+=`<rect x="${cx}" y="${cy}" width="22" height="22" rx="2" fill="#6BCB77" stroke="#333" stroke-width="1"/>`;
+        }
+    }
+    // 步骤标签
+    s+=`<text x="${w/2}" y="${h-42}" font-size="14" fill="#333" text-anchor="middle">一共有 ${a}×${b}=${mid} 个，去掉 ${c} 个</text>`;
+    s+=`<text x="${w/2}" y="${h-20}" font-size="16" fill="#E65100" text-anchor="middle" font-weight="bold">□ × □ − □ = □</text>`;
+    s+='</svg>';
+    return s;
+}
+
+// ---- 题型4: 万以内数的组成（计数器） ----
+function genThousandCounter(){
+    const digits=[rand(0,3),rand(0,9),rand(0,9),rand(1,9)];
+    // 确保不是0
+    if(digits[0]===0 && digits[1]===0 && digits[2]===0 && digits[3]===0) digits[3]=rand(1,9);
+    const num=digits[3]*1000+digits[2]*100+digits[1]*10+digits[0];
+    const askDigit=rand(0,3);
+    const placeNames=['个','十','百','千'];
+    const ans=digits[askDigit];
+    const svg=genThousandSVG(digits,askDigit);
+    return {
+        svg, type:'thousand',
+        label: `看图，这个数由几个千、几个百、几个十、几个一组成？${placeNames[askDigit]}位上是几？`,
+        hint: `${num} → 千位${digits[3]}，百位${digits[2]}，十位${digits[1]}，个位${digits[0]}`,
+        answer: ans
+    };
+}
+function genThousandSVG(digits,ask){
+    const names=['个位','十位','百位','千位'];
+    const colors=['#FF6B6B','#FFD93D','#6BCB77','#4A90D9'];
+    const barW=30,barH=80;
+    const gap=12;
+    const totalW=4*(barW+gap)+50;
+    let s=`<svg width="${totalW}" height="150" viewBox="0 0 ${totalW} 150" style="max-width:100%;">`;
+    for(let i=0;i<4;i++){
+        const idx=3-i; // 千、百、十、个
+        const ox=20+i*(barW+gap);
+        const count=digits[idx];
+        // 柱子
+        s+=`<rect x="${ox}" y="${10+(10-count)*6}" width="${barW}" height="${count*6}" rx="3" fill="${colors[idx]}" fill-opacity="0.3" stroke="${colors[idx]}" stroke-width="1.5"/>`;
+        // 珠子
+        for(let j=0;j<count;j++){
+            const cy=10+((10-count)+j)*6+3;
+            s+=`<circle cx="${ox+barW/2}" cy="${cy}" r="6" fill="${colors[idx]}" stroke="#333" stroke-width="0.8"/>`;
+        }
+        s+=`<text x="${ox+barW/2}" y="115" font-size="12" fill="#333" text-anchor="middle">${names[idx]}</text>`;
+        if(idx===ask){
+            s+=`<rect x="${ox-2}" y="100" width="${barW+4}" height="20" rx="3" fill="none" stroke="#F44336" stroke-width="2" stroke-dasharray="4,2"/>`;
+            s+=`<text x="${ox+barW/2}" y="140" font-size="14" fill="#F44336" text-anchor="middle" font-weight="bold">？</text>`;
+        }else{
+            s+=`<text x="${ox+barW/2}" y="135" font-size="13" fill="#666" text-anchor="middle">${count}</text>`;
+        }
+    }
+    s+='</svg>';
+    return s;
+}
+
+// ========== 渲染 ==========
+let oralQs=[], vertQs=[], picQs=[];
+
+// 看图列式图片路径
+const PIC_IMAGES = [
+  // 自动生成 pics/看图列式_001.jpg ~ _070.jpg
+  ...Array.from({length:70},(_,i)=>`pics/看图列式_${String(i+1).padStart(3,'0')}.jpg`)
+];
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function generate(){
+    oralQs=[]; for(let i=0;i<8;i++)oralQs.push(genOral());
+    vertQs=[]; for(let i=0;i<4;i++)vertQs.push(genVertical());
+    // 看图列式：随机选3张图片
+    const shuffled = shuffleArray([...PIC_IMAGES]);
+    picQs = shuffled.slice(0, 3).map((src, i) => ({
+      src: src,
+      label: `看图列式 ${i+1}`,
+      type: 'image'
+    }));
+    render();
+    document.getElementById('result').style.display='none';
+}
+
+function render(){
+    const oD=document.getElementById('oralQuestions'); oD.innerHTML='';
+    const r1=document.createElement('div'); r1.className='q-row';
+    const r2=document.createElement('div'); r2.className='q-row';
+    oralQs.forEach((q,i)=>{
+        const item=document.createElement('div'); item.className='q-item';
+        item.innerHTML=`<span>${q.text}</span><input type="text" maxlength="4" data-oral="${i}"><span class="ans" id="oa-${i}"></span>`;
+        (i<4?r1:r2).appendChild(item);
+    });
+    oD.appendChild(r1); oD.appendChild(r2);
+
+    const vD=document.getElementById('verticalQuestions'); vD.innerHTML='';
+    vertQs.forEach((q,i)=>{
+        const box=document.createElement('div'); box.className='vert-q';
+        box.innerHTML=`<div class="v-fig">${q.gen.svg}</div><div class="v-ans"><span>=</span><input type="text" maxlength="4" data-vert="${i}"><span class="ans" id="va-${i}"></span></div>`;
+        vD.appendChild(box);
+    });
+
+    const pD=document.getElementById('pictureQuestions'); pD.innerHTML='';
+    picQs.forEach((q,i)=>{
+        const box=document.createElement('div'); box.className='pic-q';
+        let figureHtml;
+        if (q.type === 'image') {
+            figureHtml = `<img src="${q.src}" alt="看图列式" style="max-width:100%;max-height:360px;display:block;margin:0 auto;">`;
+        } else {
+            figureHtml = q.svg;
+        }
+        box.innerHTML=`<div class="figure-area">${figureHtml}</div>`;
+        pD.appendChild(box);
+    });
+}
+
+document.getElementById('submitBtn').addEventListener('click',checkAll);
+document.getElementById('printBtn').addEventListener('click',function(){
+    printTwoCopies();
+});
+
+function printTwoCopies() {
+    // 获取当前题目 HTML
+    const titleHTML = document.querySelector('h1').outerHTML;
+    const oralHTML = document.getElementById('oralQuestions').innerHTML;
+    const vertHTML = document.getElementById('verticalQuestions').innerHTML;
+    const picHTML = document.getElementById('pictureQuestions').innerHTML;
+
+    // 构建打印内容（两份）
+    function buildSheet() {
+        return `
+            <div style="page-break-inside:avoid;margin-bottom:3px;">
+                ${titleHTML}
+                <div style="font-size:12px;color:#333;margin:4px 0 2px;border-bottom:2px solid #9C27B0;padding-bottom:1px;">一、口算</div>
+                <div style="display:flex;flex-wrap:wrap;gap:2px;">${oralHTML}</div>
+                <div style="font-size:13px;color:#333;margin:6px 0 3px;border-bottom:2px solid #9C27B0;padding-bottom:2px;">二、竖式计算</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">${vertHTML}</div>
+                <div style="font-size:13px;color:#333;margin:6px 0 3px;border-bottom:2px solid #9C27B0;padding-bottom:2px;">三、看图列式</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">${picHTML}</div>
+            </div>
+        `;
+    }
+
+    const printWin = window.open('', '_blank');
+    printWin.document.write(`
+        <html><head><title>二年级数学练习</title>
+        <style>
+            @page{size:A4;margin:5mm;}
+            *{margin:0;padding:0;box-sizing:border-box;}
+            body{font-family:'Microsoft YaHei','KaiTi',sans-serif;font-size:15px;padding:5px;}
+            h1{text-align:center;font-size:20px;margin-bottom:4px;}
+            h1 small{font-size:12px;color:#999;display:block;font-weight:normal;}
+            .q-row{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;}
+            .q-item{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid #999;border-radius:3px;font-size:13px;background:white;margin:1px;}
+            .q-item input{width:30px;height:20px;text-align:center;font-size:12px;border:1px solid #333;background:transparent;}
+            .vert-q{display:inline-flex;align-items:center;gap:12px;padding:5px 10px;border:1px solid #999;border-radius:4px;margin:3px;background:white;}
+            .vert-q .v-fig svg{max-height:55px;width:auto;}
+            .vert-q .v-ans input{width:44px;height:26px;text-align:center;font-size:15px;border:1px solid #333;background:transparent;}
+            .pic-q{display:inline-flex;padding:3px;border:1px solid #999;border-radius:4px;margin:2px;background:white;vertical-align:top;width:32%;}
+            .pic-q img{max-height:160px;max-width:100%;display:block;margin:0 auto;}
+            hr{border:none;border-top:2px dashed #999;margin:10px 0;}
+            .section-title{font-size:15px;color:#333;margin:5px 0 3px;border-bottom:2px solid #9C27B0;padding-bottom:2px;}
+        </style></head><body>
+            ${buildSheet()}
+            <hr/>
+            ${buildSheet()}
+        </body></html>
+    `);
+    printWin.document.close();
+    setTimeout(() => { printWin.print(); }, 300);
+}
+
+function checkAll(){
+    let oC=0,vC=0,pC=0;
+
+    oralQs.forEach((q,i)=>{
+        const el=document.querySelector(`input[data-oral="${i}"]`);
+        const an=document.getElementById(`oa-${i}`);
+        const v=el.value.trim(); an.style.display='block';
+        el.classList.remove('correct','wrong'); an.classList.remove('correct','wrong');
+        if(v===String(q.answer)){oC++; el.classList.add('correct'); an.textContent='✓'; an.classList.add('correct');}
+        else{el.classList.add('wrong'); an.textContent=`✗ ${q.answer}`; an.classList.add('wrong');}
+    });
+
+    vertQs.forEach((q,i)=>{
+        const el=document.querySelector(`input[data-vert="${i}"]`);
+        const an=document.getElementById(`va-${i}`);
+        const v=el.value.trim(); an.style.display='block';
+        el.classList.remove('correct','wrong'); an.classList.remove('correct','wrong');
+        if(v===String(q.gen.answer)){vC++; el.classList.add('correct'); an.textContent='✓'; an.classList.add('correct');}
+        else{el.classList.add('wrong'); an.textContent=`✗ ${q.gen.answer}`; an.classList.add('wrong');}
+    });
+
+    picQs.forEach((q,i)=>{
+        const el=document.querySelector(`input[data-pic="${i}"]`);
+        const an=document.getElementById(`pa-${i}`);
+        const v=el.value.trim(); an.style.display='block';
+        el.classList.remove('correct','wrong'); an.classList.remove('correct','wrong');
+        // 图片题无预设答案，仅显示用户输入
+        if(v){an.textContent=`你填: ${v}`; an.style.color='#333';}
+        else{an.textContent='（未填）'; an.style.color='#999';}
+    });
+
+    const total=oralQs.length+vertQs.length+picQs.length;
+    const tc=oC+vC;  // 图片题不计分
+    const pct=Math.round(tc/total*100);
+    const r=document.getElementById('result'); r.style.display='block';
+    let cls='partial',msg='';
+    if(pct===100){cls='success'; msg='🎉 全部正确！';}
+    else if(pct>=70) msg='👍 不错！继续加油！';
+    else if(pct>=50) msg='💪 还需要多多练习哦！';
+    else{cls='fail'; msg='📚 要多复习啦！';}
+    r.className=`result ${cls}`;
+    r.innerHTML=`<h2>${msg}</h2><p>口算：<span class="score">${oC}</span>/8　竖式：<span class="score">${vC}</span>/4　看图列式：<span style="font-size:14px;color:#999;">（图片题，手动批改）</span></p>`;
+}
+
+document.getElementById('newBtn').addEventListener('click', generate);
+generate();
+</script>
+</body>
+</html>

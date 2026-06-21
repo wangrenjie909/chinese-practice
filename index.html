@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语文数学练习 - 选择科目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .grade-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .grade-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .grade-btn.grade1 {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+        
+        .grade-btn.grade2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .grade-btn.math1 {
+            background: linear-gradient(135deg, #FF9800 0%, #F44336 100%);
+        }
+        
+        .grade-btn.math2 {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+        }
+        
+        .subject-title {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .grade-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .grade-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .grade-icon {
+            font-size: 32px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .grade-btn {
+                padding: 16px 20px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📚</div>
+        <h1>语文 · 数学练习</h1>
+        
+        <div class="subject-section" style="margin-bottom:25px;">
+            <div class="subject-title">📖 语文</div>
+            <div class="grade-buttons">
+                <button class="grade-btn grade1" onclick="goTo('grade1.html')">
+                    <span class="grade-icon">📖</span>
+                    <span>一年级</span>
+                </button>
+                <button class="grade-btn grade2" onclick="goTo('grade2.html')">
+                    <span class="grade-icon">📝</span>
+                    <span>二年级</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="subject-section">
+            <div class="subject-title">📐 数学</div>
+            <div class="grade-buttons">
+                <button class="grade-btn math1" onclick="goTo('math_grade1.html')">
+                    <span class="grade-icon">🔢</span>
+                    <span>一年级</span>
+                </button>
+                <button class="grade-btn math2" onclick="goTo('math_grade2.html')">
+                    <span class="grade-icon">✖️</span>
+                    <span>二年级</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">跃飞教育晚辅加练专用</div>
+    </div>
+
+    <script>
+        function goTo(url) {
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

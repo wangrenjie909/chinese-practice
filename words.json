@@ -1,0 +1,301 @@
+{
+  "total_words": 240,
+  "categories": {
+    "阅读": {
+      "第2课": [
+        {"word": "春天", "pinyin": "chūn tiān"},
+        {"word": "寻找", "pinyin": "xún zhǎo"},
+        {"word": "眉毛", "pinyin": "méi mao"},
+        {"word": "野花", "pinyin": "yě huā"},
+        {"word": "柳枝", "pinyin": "liǔ zhī"},
+        {"word": "桃花", "pinyin": "táo huā"}
+      ],
+      "第3课": [
+        {"word": "鲜花", "pinyin": "xiān huā"},
+        {"word": "先生", "pinyin": "xiān sheng"},
+        {"word": "原来", "pinyin": "yuán lái"},
+        {"word": "大叔", "pinyin": "dà shū"},
+        {"word": "太太", "pinyin": "tài tai"},
+        {"word": "做客", "pinyin": "zuò kè"},
+        {"word": "正巧", "pinyin": "zhèng qiǎo"},
+        {"word": "惊奇", "pinyin": "jīng qí"},
+        {"word": "快活", "pinyin": "kuài huo"},
+        {"word": "美好", "pinyin": "měi hǎo"},
+        {"word": "礼物", "pinyin": "lǐ wù"}
+      ],
+      "第4课": [
+        {"word": "植树", "pinyin": "zhí shù"},
+        {"word": "碧空如洗", "pinyin": "bì kōng rú xǐ"},
+        {"word": "万里无云", "pinyin": "wàn lǐ wú yún"},
+        {"word": "格外", "pinyin": "gé wài"},
+        {"word": "引人注目", "pinyin": "yǐn rén zhù mù"},
+        {"word": "休息", "pinyin": "xiū xi"},
+        {"word": "小心", "pinyin": "xiǎo xīn"},
+        {"word": "笔直", "pinyin": "bǐ zhí"}
+      ],
+      "第5课": [
+        {"word": "雷锋", "pinyin": "Léi Fēng"},
+        {"word": "叔叔", "pinyin": "shū shu"},
+        {"word": "昨天", "pinyin": "zuó tiān"},
+        {"word": "温暖", "pinyin": "wēn nuǎn"},
+        {"word": "爱心", "pinyin": "ài xīn"}
+      ],
+      "第6课": [
+        {"word": "好奇", "pinyin": "hào qí"},
+        {"word": "也许", "pinyin": "yě xǔ"},
+        {"word": "桌子", "pinyin": "zhuō zi"},
+        {"word": "平时", "pinyin": "píng shí"},
+        {"word": "难道", "pinyin": "nán dào"},
+        {"word": "平常", "pinyin": "píng cháng"},
+        {"word": "农民", "pinyin": "nóng mín"},
+        {"word": "加工", "pinyin": "jiā gōng"},
+        {"word": "农具", "pinyin": "nóng jù"},
+        {"word": "甜菜", "pinyin": "tián cài"},
+        {"word": "工具", "pinyin": "gōng jù"},
+        {"word": "劳动", "pinyin": "láo dòng"},
+        {"word": "经过", "pinyin": "jīng guò"},
+        {"word": "应该", "pinyin": "yīng gāi"}
+      ],
+      "第7课": [
+        {"word": "弱小", "pinyin": "ruò xiǎo"},
+        {"word": "周末", "pinyin": "zhōu mò"},
+        {"word": "父母", "pinyin": "fù mǔ"},
+        {"word": "吸引", "pinyin": "xī yǐn"},
+        {"word": "芬芳", "pinyin": "fēn fāng"},
+        {"word": "背包", "pinyin": "bēi bāo"},
+        {"word": "雨衣", "pinyin": "yǔ yī"},
+        {"word": "为什么", "pinyin": "wèi shén me"},
+        {"word": "勇敢", "pinyin": "yǒng gǎn"}
+      ],
+      "第8课": [
+        {"word": "彩色", "pinyin": "cǎi sè"},
+        {"word": "铅笔盒", "pinyin": "qiān bǐ hé"},
+        {"word": "森林", "pinyin": "sēn lín"},
+        {"word": "雪松", "pinyin": "xuě sōng"},
+        {"word": "歌声", "pinyin": "gē shēng"},
+        {"word": "苹果", "pinyin": "píng guǒ"},
+        {"word": "精灵", "pinyin": "jīng líng"},
+        {"word": "季节", "pinyin": "jì jié"},
+        {"word": "流动", "pinyin": "liú dòng"}
+      ],
+      "第9课": [
+        {"word": "出色", "pinyin": "chū sè"},
+        {"word": "妹妹", "pinyin": "mèi mei"},
+        {"word": "碧绿", "pinyin": "bì lǜ"},
+        {"word": "波纹", "pinyin": "bō wén"},
+        {"word": "恋恋不舍", "pinyin": "liàn liàn bù shě"},
+        {"word": "柳树", "pinyin": "liǔ shù"},
+        {"word": "枝条", "pinyin": "zhī tiáo"},
+        {"word": "不时", "pinyin": "bù shí"}
+      ],
+      "第10课": [
+        {"word": "绿色", "pinyin": "lǜ sè"},
+        {"word": "一直", "pinyin": "yī zhí"},
+        {"word": "说话", "pinyin": "shuō huà"},
+        {"word": "童话", "pinyin": "tóng huà"},
+        {"word": "阿姨", "pinyin": "ā yí"},
+        {"word": "发现", "pinyin": "fā xiàn"},
+        {"word": "弟弟", "pinyin": "dì di"},
+        {"word": "发明", "pinyin": "fā míng"},
+        {"word": "拼音", "pinyin": "pīn yīn"},
+        {"word": "字母", "pinyin": "zì mǔ"},
+        {"word": "上升", "pinyin": "shàng shēng"}
+      ],
+      "第11课": [
+        {"word": "亡羊补牢", "pinyin": "wáng yáng bǔ láo"},
+        {"word": "劝告", "pinyin": "quàn gào"},
+        {"word": "禾苗", "pinyin": "hé miáo"},
+        {"word": "力气", "pinyin": "lì qi"},
+        {"word": "明白", "pinyin": "míng bai"}
+      ],
+      "第12课": [
+        {"word": "杨桃", "pinyin": "yáng táo"},
+        {"word": "图画", "pinyin": "tú huà"},
+        {"word": "讲桌", "pinyin": "jiǎng zhuō"},
+        {"word": "座位", "pinyin": "zuò wèi"},
+        {"word": "教室", "pinyin": "jiào shì"},
+        {"word": "老老实实", "pinyin": "lǎo lǎo shí shí"},
+        {"word": "时候", "pinyin": "shí hou"},
+        {"word": "哈哈大笑", "pinyin": "hā hā dà xiào"},
+        {"word": "五角星", "pinyin": "wǔ jiǎo xīng"},
+        {"word": "画纸", "pinyin": "huà zhǐ"},
+        {"word": "神情", "pinyin": "shén qíng"}
+      ],
+      "第13课": [
+        {"word": "愿意", "pinyin": "yuàn yì"},
+        {"word": "飞快", "pinyin": "fēi kuài"},
+        {"word": "为难", "pinyin": "wéi nán"},
+        {"word": "伯伯", "pinyin": "bó bo"},
+        {"word": "立刻", "pinyin": "lì kè"},
+        {"word": "突然", "pinyin": "tū rán"},
+        {"word": "吃惊", "pinyin": "chī jīng"},
+        {"word": "认真", "pinyin": "rèn zhēn"},
+        {"word": "难为情", "pinyin": "nán wéi qíng"}
+      ],
+      "第15课": [
+        {"word": "雷雨", "pinyin": "léi yǔ"},
+        {"word": "乌云", "pinyin": "wū yún"},
+        {"word": "黑沉沉", "pinyin": "hēi chén chén"},
+        {"word": "闪电", "pinyin": "shǎn diàn"},
+        {"word": "雷声", "pinyin": "léi shēng"},
+        {"word": "窗户", "pinyin": "chuāng hu"},
+        {"word": "清新", "pinyin": "qīng xīn"},
+        {"word": "迎面", "pinyin": "yíng miàn"}
+      ],
+      "第16课": [
+        {"word": "野外", "pinyin": "yě wài"},
+        {"word": "天然", "pinyin": "tiān rán"},
+        {"word": "指南针", "pinyin": "zhǐ nán zhēn"},
+        {"word": "帮助", "pinyin": "bāng zhù"},
+        {"word": "方向", "pinyin": "fāng xiàng"},
+        {"word": "忠实", "pinyin": "zhōng shí"},
+        {"word": "向导", "pinyin": "xiàng dǎo"},
+        {"word": "指点", "pinyin": "zhǐ diǎn"},
+        {"word": "北极星", "pinyin": "běi jí xīng"},
+        {"word": "永远", "pinyin": "yǒng yuǎn"},
+        {"word": "黑夜", "pinyin": "hēi yè"},
+        {"word": "帮忙", "pinyin": "bāng máng"},
+        {"word": "特别", "pinyin": "tè bié"},
+        {"word": "积雪", "pinyin": "jī xuě"}
+      ],
+      "第17课": [
+        {"word": "航天员", "pinyin": "háng tiān yuán"},
+        {"word": "宇宙飞船", "pinyin": "yǔ zhòu fēi chuán"},
+        {"word": "空间站", "pinyin": "kōng jiān zhàn"},
+        {"word": "活动", "pinyin": "huó dòng"},
+        {"word": "主要", "pinyin": "zhǔ yào"},
+        {"word": "方便", "pinyin": "fāng biàn"},
+        {"word": "直接", "pinyin": "zhí jiē"},
+        {"word": "浴桶", "pinyin": "yù tǒng"},
+        {"word": "清理", "pinyin": "qīng lǐ"},
+        {"word": "实在", "pinyin": "shí zài"},
+        {"word": "通常", "pinyin": "tōng cháng"}
+      ],
+      "第18课": [
+        {"word": "大象", "pinyin": "dà xiàng"},
+        {"word": "耳朵", "pinyin": "ěr duo"},
+        {"word": "扇子", "pinyin": "shàn zi"},
+        {"word": "似的", "pinyin": "shì de"},
+        {"word": "慢慢", "pinyin": "màn man"},
+        {"word": "遇到", "pinyin": "yù dào"},
+        {"word": "一定", "pinyin": "yí dìng"},
+        {"word": "每天", "pinyin": "měi tiān"},
+        {"word": "睡觉", "pinyin": "shuì jiào"},
+        {"word": "经常", "pinyin": "jīng cháng"},
+        {"word": "人家", "pinyin": "rén jia"}
+      ],
+      "第19课": [
+        {"word": "决定", "pinyin": "jué dìng"},
+        {"word": "商店", "pinyin": "shāng diàn"},
+        {"word": "河马", "pinyin": "hé mǎ"},
+        {"word": "工夫", "pinyin": "gōng fu"},
+        {"word": "终于", "pinyin": "zhōng yú"},
+        {"word": "星期", "pinyin": "xīng qī"}
+      ],
+      "第20课": [
+        {"word": "青蛙", "pinyin": "qīng wā"},
+        {"word": "野鸭", "pinyin": "yě yā"},
+        {"word": "泉水", "pinyin": "quán shuǐ"},
+        {"word": "花丛", "pinyin": "huā cóng"},
+        {"word": "尽情", "pinyin": "jìn qíng"},
+        {"word": "游泳", "pinyin": "yóu yǒng"}
+      ],
+      "第21课": [
+        {"word": "新奇", "pinyin": "xīn qí"},
+        {"word": "目光", "pinyin": "mù guāng"},
+        {"word": "到处", "pinyin": "dào chù"},
+        {"word": "仿佛", "pinyin": "fǎng fú"},
+        {"word": "周游", "pinyin": "zhōu yóu"},
+        {"word": "任何", "pinyin": "rèn hé"},
+        {"word": "事情", "pinyin": "shì qing"},
+        {"word": "纺织", "pinyin": "fǎng zhī"},
+        {"word": "怎样", "pinyin": "zěn yàng"},
+        {"word": "以前", "pinyin": "yǐ qián"},
+        {"word": "灵巧", "pinyin": "líng qiǎo"},
+        {"word": "色彩", "pinyin": "sè cǎi"},
+        {"word": "花纹", "pinyin": "huā wén"}
+      ],
+      "第22课": [
+        {"word": "开始", "pinyin": "kāi shǐ"},
+        {"word": "光明", "pinyin": "guāng míng"},
+        {"word": "值日", "pinyin": "zhí rì"},
+        {"word": "决心", "pinyin": "jué xīn"},
+        {"word": "最后", "pinyin": "zuì hòu"},
+        {"word": "从此", "pinyin": "cóng cǐ"},
+        {"word": "欢唱", "pinyin": "huān chàng"},
+        {"word": "生机", "pinyin": "shēng jī"}
+      ],
+      "第23课": [
+        {"word": "传说", "pinyin": "chuán shuō"},
+        {"word": "首领", "pinyin": "shǒu lǐng"},
+        {"word": "步行", "pinyin": "bù xíng"},
+        {"word": "忽然", "pinyin": "hū rán"},
+        {"word": "启发", "pinyin": "qǐ fā"},
+        {"word": "搬运", "pinyin": "bān yùn"},
+        {"word": "号召", "pinyin": "hào zhào"},
+        {"word": "民众", "pinyin": "mín zhòng"},
+        {"word": "自由", "pinyin": "zì yóu"},
+        {"word": "道理", "pinyin": "dào li"},
+        {"word": "根本", "pinyin": "gēn běn"},
+        {"word": "果然", "pinyin": "guǒ rán"},
+        {"word": "提供", "pinyin": "tí gōng"},
+        {"word": "便利", "pinyin": "biàn lì"}
+      ],
+      "第24课": [
+        {"word": "洪水", "pinyin": "hóng shuǐ"},
+        {"word": "痛苦", "pinyin": "tòng kǔ"},
+        {"word": "百姓", "pinyin": "bǎi xìng"},
+        {"word": "必须", "pinyin": "bì xū"},
+        {"word": "反而", "pinyin": "fǎn ér"},
+        {"word": "仍然", "pinyin": "réng rán"},
+        {"word": "治服", "pinyin": "zhì fú"},
+        {"word": "继续", "pinyin": "jì xù"},
+        {"word": "采用", "pinyin": "cǎi yòng"},
+        {"word": "奔波", "pinyin": "bēn bō"},
+        {"word": "带领", "pinyin": "dài lǐng"},
+        {"word": "农业", "pinyin": "nóng yè"},
+        {"word": "安居乐业", "pinyin": "ān jū lè yè"}
+      ]
+    },
+    "识字": {
+      "第1课": [
+        {"word": "神州", "pinyin": "shén zhōu"},
+        {"word": "中华", "pinyin": "Zhōng Huá"},
+        {"word": "山川", "pinyin": "shān chuān"},
+        {"word": "长江", "pinyin": "Cháng Jiāng"},
+        {"word": "长城", "pinyin": "Cháng Chéng"},
+        {"word": "民族", "pinyin": "mín zú"},
+        {"word": "情谊", "pinyin": "qíng yì"}
+      ],
+      "第2课": [
+        {"word": "传统", "pinyin": "chuán tǒng"},
+        {"word": "节日", "pinyin": "jié rì"},
+        {"word": "春节", "pinyin": "Chūn Jié"},
+        {"word": "花灯", "pinyin": "huā dēng"},
+        {"word": "清明节", "pinyin": "Qīng Míng Jié"},
+        {"word": "先人", "pinyin": "xiān rén"},
+        {"word": "龙舟", "pinyin": "lóng zhōu"},
+        {"word": "中秋", "pinyin": "Zhōng Qiū"},
+        {"word": "转眼", "pinyin": "zhuǎn yǎn"},
+        {"word": "团圆", "pinyin": "tuán yuán"}
+      ],
+      "第3课": [
+        {"word": "故事", "pinyin": "gù shi"},
+        {"word": "生活", "pinyin": "shēng huó"},
+        {"word": "甲骨文", "pinyin": "jiǎ gǔ wén"},
+        {"word": "样子", "pinyin": "yàng zi"},
+        {"word": "钱币", "pinyin": "qián bì"},
+        {"word": "钱财", "pinyin": "qián cái"},
+        {"word": "有关", "pinyin": "yǒu guān"}
+      ],
+      "第4课": [
+        {"word": "美食", "pinyin": "měi shí"},
+        {"word": "茄子", "pinyin": "qié zi"},
+        {"word": "烤鸭", "pinyin": "kǎo yā"},
+        {"word": "水煮鱼", "pinyin": "shuǐ zhǔ yú"},
+        {"word": "羊肉", "pinyin": "yáng ròu"},
+        {"word": "蛋炒饭", "pinyin": "dàn chǎo fàn"}
+      ]
+    }
+  }
+}
